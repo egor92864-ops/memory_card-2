@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#171b3c">
+<title>Наше воспоминание 💛</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{min-height:100vh;overflow-x:hidden;font-family:Georgia,serif;color:#fff;background:radial-gradient(circle at 50% 40%,#394a80,#171b3c 55%,#090d20);display:flex;justify-content:center;align-items:center;text-align:center;padding:24px 0}
+.stars{position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(white 1px,transparent 1px),radial-gradient(#a9c8ff 1px,transparent 1px);background-size:55px 55px,85px 85px;animation:stars 20s linear infinite;opacity:.5}
+@keyframes stars{to{transform:translateY(-85px)}}
+.container{position:relative;z-index:2;width:90%;max-width:550px;padding:35px 20px}
+h1{font-size:clamp(27px,6vw,40px);margin-bottom:12px;text-shadow:0 0 20px #a5baff}
+.subtitle{color:#d5ddff;font-size:17px;line-height:1.5;margin-bottom:35px}
+.memory{width:210px;height:210px;margin:0 auto 30px;border:0;border-radius:50%;cursor:pointer;display:flex;justify-content:center;align-items:center;font-size:75px;background:radial-gradient(circle at 35% 30%,#fff8b0,#ffd45e 30%,#ff9a61 65%,#b65bcb);box-shadow:0 0 25px #ffe58a,0 0 65px #ffbd72,inset -12px -12px 30px #a34a9b;animation:float 3s ease-in-out infinite;transition:box-shadow .4s}
+.memory:hover{box-shadow:0 0 40px #ffe58a,0 0 90px #ffbd72}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
+.hint{color:#e4dfff;font-size:14px;margin-bottom:25px}
+.message{display:none;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.25);border-radius:22px;padding:25px 20px;backdrop-filter:blur(12px);animation:appear 1s ease}
+.message.show{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.message h2{color:#ffe69b;margin-bottom:18px}
+.message p{font-size:18px;line-height:1.7}
+.footer{margin-top:30px;color:#bfc9ed;font-size:14px}
+.small{position:fixed;font-size:25px;animation:float 4s infinite ease-in-out;opacity:.8;pointer-events:none}
+@media(max-width:420px){.memory{width:175px;height:175px;font-size:65px}.message p{font-size:16px}}
+</style>
+</head>
+<body>
+<div class="stars"></div>
+<div class="small" style="top:15%;left:12%">💙</div>
+<div class="small" style="top:25%;right:12%">💛</div>
+<div class="small" style="bottom:20%;left:10%">💜</div>
+<div class="small" style="bottom:15%;right:12%">💚</div>
+<main class="container">
+  <h1>Особенное воспоминание</h1>
+  <div class="subtitle">Среди миллионов моментов есть те, которые хочется сохранить навсегда...</div>
+  <button class="memory" id="memory" type="button" aria-label="Открыть воспоминание" aria-expanded="false">✨</button>
+  <div class="hint" id="hint">Нажми на воспоминание, чтобы открыть его 💛</div>
+  <section class="message" id="message" aria-live="polite">
+    <h2>Самое тёплое воспоминание</h2>
+    <p>
+      Все моменты с тобой становятся самыми тёплыми воспоминаниями в моём сердце.
+      <br><br>
+      Я так благодарен Богу за то, что именно нас с тобой свела судьба.
+      <br><br>
+      Ты моя драгоценность. Нет таких слов, которыми можно описать, как сильно я тебя люблю.
+      <br><br>
+      Ты моя девочка. Люблю тебя. 💛
+    </p>
+  </section>
+  <div class="footer">Одно из самых красивых воспоминаний ✨</div>
+</main>
+<script>
+const memory = document.getElementById('memory');
+const message = document.getElementById('message');
+const hint = document.getElementById('hint');
+memory.addEventListener('click', () => {
+  const isOpen = message.classList.toggle('show');
+  memory.setAttribute('aria-expanded', String(isOpen));
+  hint.textContent = isOpen
+    ? 'Это воспоминание останется особенным 💛'
+    : 'Нажми на воспоминание, чтобы открыть его 💛';
+});
+</script>
+</body>
+</html>
